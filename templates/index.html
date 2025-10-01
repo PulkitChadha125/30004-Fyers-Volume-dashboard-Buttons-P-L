@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Execution</title>
+  <style>
+    body { margin:0; font-family:Segoe UI, Arial; background:#0f1115; color:#e7eef7; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:#0e121b; border-bottom:1px solid #1e2430; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo { width:24px; height:24px; background:linear-gradient(135deg,#2fb1ff,#44e0e0); border-radius:5px; }
+    main { width:100%; max-width:none; margin:20px 16px; padding:0 16px; display:grid; gap:14px; }
+    .card { background:#151923; border:1px solid #20283a; border-radius:10px; padding:14px; }
+    h2 { margin:0 0 10px; font-size:18px; }
+    label { display:block; font-size:12px; color:#9bb0c8; margin-bottom:6px; }
+    input, select, button { font:inherit; }
+    input, select { background:#0e1420; color:#e7eef7; border:1px solid #263044; padding:8px 10px; border-radius:8px; }
+    .grid { display:grid; gap:10px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .zone-row { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+    .zone-title { width:80px; color:#9bb0c8; }
+    .order-row { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap:8px; align-items:center; margin-bottom:10px; }
+    .with-suffix { display:grid; grid-template-columns: 1fr 80px; gap:6px; }
+    .btn { border:0; color:white; border-radius:8px; padding:10px 14px; cursor:pointer; }
+    .buy { background:#32d296; }
+    .sell { background:#ff4d4f; }
+    .place { background:#2fb1ff; }
+    .primary { background:#2fb1ff; }
+    ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+    li { display:flex; justify-content:space-between; background:#0f1522; border:1px solid #233049; padding:8px 10px; border-radius:8px; }
+    .sym { color:#44e0e0; }
+    .ts { color:#9bb0c8; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo"></div><strong>Execution</strong></div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Zone Settings</h2>
+      <div class="grid grid-3">
+        <div>
+          <label>Symbol</label>
+          <select id="symbol">
+            {% for s in symbols %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <h3 style="color:#9bb0c8;margin:14px 0 8px">Volume Zones</h3>
+      {% for i in range(1,6) %}
+      <div class="zone-row">
+        <div class="zone-title">Zone {{ i }}</div>
+        <input type="number" placeholder="Low" style="width:120px" />
+        <input type="number" placeholder="High" style="width:120px" {% if i==5 %}disabled{% endif %}/>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h2>Order Placement</h2>
+      <div class="order-row">
+        <select><option>NSE</option><option>BSE</option></select>
+        <input placeholder="Symbol" />
+        <input type="date" />
+        <select><option>CE</option><option>PE</option></select>
+        <input placeholder="Strike" />
+        <input type="number" placeholder="Stoploss" />
+        <input type="number" placeholder="Target" />
+        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
+        <button class="btn buy">Buy</button>
+        <button class="btn sell">Sell</button>
+      </div>
+      <div class="order-row">
+        <select><option>NSE</option><option>BSE</option></select>
+        <input placeholder="Symbol" />
+        <input type="date" />
+        <select><option>CE</option><option>PE</option></select>
+        <input placeholder="Strike" />
+        <input type="number" placeholder="Stoploss" />
+        <input type="number" placeholder="Target" />
+        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
+        <button class="btn buy">Buy</button>
+        <button class="btn sell">Sell</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+        <button class="btn place">Place Both (Rows 1 & 2)</button>
+      </div>
+      <div class="order-row">
+        <select><option>NSE</option><option>BSE</option></select>
+        <input placeholder="Symbol" />
+        <input type="date" />
+        <select><option>CE</option><option>PE</option></select>
+        <input placeholder="Strike" />
+        <input type="number" placeholder="Stoploss" />
+        <input type="number" placeholder="Target" />
+        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
+        <button class="btn buy">Buy</button>
+        <button class="btn sell">Sell</button>
+      </div>
+      <div class="order-row">
+        <select><option>NSE</option><option>BSE</option></select>
+        <input placeholder="Symbol" />
+        <input type="date" />
+        <select><option>CE</option><option>PE</option></select>
+        <input placeholder="Strike" />
+        <input type="number" placeholder="Stoploss" />
+        <input type="number" placeholder="Target" />
+        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
+        <button class="btn buy">Buy</button>
+        <button class="btn sell">Sell</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+        <button class="btn place">Place Both (Rows 3 & 4)</button>
+      </div>
+      <div><button id="start" class="btn primary">Start Scanner</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Live Feed (last 10)</h2>
+      <ul id="feed"></ul>
+    </section>
+  </main>
+
+  <script>
+    const feed = document.getElementById('feed');
+    const symbolEl = document.getElementById('symbol');
+    const startBtn = document.getElementById('start');
+
+    function render(items){
+      feed.innerHTML = '';
+      for(const row of items){
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="sym">${row.symbol}</span><span>${row.ltp ?? ''}</span><span class="ts">${row.ts ?? ''}</span>`;
+        feed.appendChild(li);
+      }
+    }
+
+    async function refresh(){
+      const res = await fetch(`/ticks?symbol=${encodeURIComponent(symbolEl.value)}`);
+      const data = await res.json();
+      render(data);
+    }
+
+    setInterval(refresh, 1000);
+    startBtn.addEventListener('click', async ()=>{
+      await fetch('/start_scanner', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`symbol=${encodeURIComponent(symbolEl.value)}`});
+      feed.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
+
+
