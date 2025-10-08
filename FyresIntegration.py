@@ -125,20 +125,45 @@ def get_ltp(SYMBOL):
     global fyers
     data={"symbols":f"{SYMBOL}"}
     res=fyers.quotes(data)
+    print(f"get_ltp response for {SYMBOL}: {res}")  # Debug logging
+    
     if 'd' in res and len(res['d']) > 0:
-        lp = res['d'][0]['v']['lp']
-        return lp
-
-    else:
-        print("Last Price (lp) not found in the response.")
+        # Try different possible response structures
+        try:
+            # Structure 1: res['d'][0]['v']['lp']
+            if 'v' in res['d'][0] and 'lp' in res['d'][0]['v']:
+                lp = res['d'][0]['v']['lp']
+                return lp
+        except (KeyError, IndexError):
+            pass
+        
+        try:
+            # Structure 2: res['d'][0]['lp']
+            if 'lp' in res['d'][0]:
+                lp = res['d'][0]['lp']
+                return lp
+        except (KeyError, IndexError):
+            pass
+        
+        try:
+            # Structure 3: res['d'][0]['last_price']
+            if 'last_price' in res['d'][0]:
+                lp = res['d'][0]['last_price']
+                return lp
+        except (KeyError, IndexError):
+            pass
+    
+    print(f"Last Price (lp) not found in the response for {SYMBOL}. Response: {res}")
+    return None
 
 
 
 
 def get_position():
     global fyers
-      ## This will provide all the trade related information
+    ## This will provide all the trade related information
     res=fyers.positions()
+    # print("res: ",res)
     return res
 
 def get_orderbook():
@@ -534,7 +559,7 @@ def place_order(symbol,quantity,type,side,price):
         "orderTag": "tag1"
     }
     
-    print("Order data: ", data)
+    # print("Order data: ", data)
     response = fyers.place_order(data=data)
     print("response: ",response)
     return response

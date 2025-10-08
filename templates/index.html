@@ -19,24 +19,51 @@
     .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .zone-row { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
     .zone-title { width:80px; color:#9bb0c8; }
-    .order-row { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap:8px; align-items:center; margin-bottom:10px; }
+    .order-row { display:grid; grid-template-columns: 1fr 1.2fr 1fr 0.5fr 0.8fr 0.8fr 1fr 1fr 0.9fr 0.9fr 0.6fr 0.6fr; gap:8px; align-items:center; margin-bottom:10px; }
+    .order-row .qty { width:80px; }
     .with-suffix { display:grid; grid-template-columns: 1fr 80px; gap:6px; }
     .btn { border:0; color:white; border-radius:8px; padding:10px 14px; cursor:pointer; }
     .buy { background:#32d296; }
     .sell { background:#ff4d4f; }
     .place { background:#2fb1ff; }
     .primary { background:#2fb1ff; }
+    .feed-header { display:flex; justify-content:space-between; background:#1a2332; border:1px solid #233049; padding:8px 10px; border-radius:8px; margin-bottom:8px; font-weight:600; font-size:12px; color:#9bb0c8; }
     ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
     li { display:flex; justify-content:space-between; background:#0f1522; border:1px solid #233049; padding:8px 10px; border-radius:8px; }
     .sym { color:#44e0e0; }
-    .ts { color:#9bb0c8; font-size:12px; }
+    .qty { color:#ffd700; font-weight:500; }
+    .ts { color:#9bb0c8; font-size:14px; font-weight:700; }
+    .tabs { display:flex; gap:8px; }
+    .tab-btn { background:#1a2332; color:#9bb0c8; border:1px solid #233049; padding:8px 16px; border-radius:6px; cursor:pointer; }
+    .tab-btn.active { background:#2fb1ff; color:white; }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    .position-header { display:flex; justify-content:space-between; background:#1a2332; border:1px solid #233049; padding:8px 10px; border-radius:8px; margin-bottom:8px; font-weight:600; font-size:12px; color:#9bb0c8; }
+    .position-row { display:flex; justify-content:space-between; background:#0f1522; border:1px solid #233049; padding:8px 10px; border-radius:8px; margin-bottom:6px; }
+    #positions-summary { display:flex; justify-content:space-between; }
+    .position-symbol { color:#44e0e0; font-weight:500; }
+    .position-qty { color:#ffd700; font-weight:500; }
+    .position-pnl { font-weight:600; }
+    .position-pnl.positive { color:#32d296; }
+    .position-pnl.negative { color:#ff4d4f; }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.02); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand"><div class="logo"></div><strong>Execution</strong></div>
+    <div class="brand"><div class="logo"></div><strong>Fyers Dashboard</strong></div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('execution')">Execution</button>
+      <button class="tab-btn" onclick="switchTab('positions')">Net Position</button>
+    </div>
   </header>
   <main>
+    <!-- Execution Tab -->
+    <div id="execution-tab" class="tab-content active">
     <section class="card">
       <h2>Zone Settings</h2>
       <div class="grid grid-3">
@@ -61,66 +88,108 @@
 
     <section class="card">
       <h2>Order Placement</h2>
-      <div class="order-row">
-        <select><option>NSE</option><option>BSE</option></select>
-        <input placeholder="Symbol" />
-        <input type="date" />
-        <select><option>CE</option><option>PE</option></select>
-        <input placeholder="Strike" />
-        <input type="number" placeholder="Stoploss" />
-        <input type="number" placeholder="Target" />
-        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
+      <div class="order-row" data-row="1">
+        <select class="seg"><option>NSE</option><option>BSE</option></select>
+        <input class="sym" placeholder="Symbol" />
+        <input class="exp" type="date" />
+        <input class="qty" type="number" min="1" placeholder="Lot Size" />
+        <select class="otype"><option>CE</option><option>PE</option></select>
+        <input class="strike" placeholder="Strike" />
+        <input class="sl" type="number" placeholder="Stoploss" />
+        <input class="tp" type="number" placeholder="Target" />
+        <select class="calc" title="Calculation Type"><option>POINTS</option><option>PERCENTAGE</option><option>INR</option></select>
+        <select class="exptype" title="Expiry Type"><option>MONTHLY</option><option>WEEKLY</option></select>
         <button class="btn buy">Buy</button>
         <button class="btn sell">Sell</button>
       </div>
-      <div class="order-row">
-        <select><option>NSE</option><option>BSE</option></select>
-        <input placeholder="Symbol" />
-        <input type="date" />
-        <select><option>CE</option><option>PE</option></select>
-        <input placeholder="Strike" />
-        <input type="number" placeholder="Stoploss" />
-        <input type="number" placeholder="Target" />
-        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
-        <button class="btn buy">Buy</button>
-        <button class="btn sell">Sell</button>
-      </div>
-      <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
-        <button class="btn place">Place Both (Rows 1 & 2)</button>
-      </div>
-      <div class="order-row">
-        <select><option>NSE</option><option>BSE</option></select>
-        <input placeholder="Symbol" />
-        <input type="date" />
-        <select><option>CE</option><option>PE</option></select>
-        <input placeholder="Strike" />
-        <input type="number" placeholder="Stoploss" />
-        <input type="number" placeholder="Target" />
-        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
-        <button class="btn buy">Buy</button>
-        <button class="btn sell">Sell</button>
-      </div>
-      <div class="order-row">
-        <select><option>NSE</option><option>BSE</option></select>
-        <input placeholder="Symbol" />
-        <input type="date" />
-        <select><option>CE</option><option>PE</option></select>
-        <input placeholder="Strike" />
-        <input type="number" placeholder="Stoploss" />
-        <input type="number" placeholder="Target" />
-        <select title="Calculation Type"><option>INR</option><option>POINTS</option><option>PERCENTAGE</option></select>
+      <div class="order-row" data-row="2">
+        <select class="seg"><option>NSE</option><option>BSE</option></select>
+        <input class="sym" placeholder="Symbol" />
+        <input class="exp" type="date" />
+        <input class="qty" type="number" min="1" placeholder="Lot Size" />
+        <select class="otype"><option>CE</option><option>PE</option></select>
+        <input class="strike" placeholder="Strike" />
+        <input class="sl" type="number" placeholder="Stoploss" />
+        <input class="tp" type="number" placeholder="Target" />
+        <select class="calc" title="Calculation Type"><option>POINTS</option><option>PERCENTAGE</option><option>INR</option></select>
+        <select class="exptype" title="Expiry Type"><option>MONTHLY</option><option>WEEKLY</option></select>
         <button class="btn buy">Buy</button>
         <button class="btn sell">Sell</button>
       </div>
       <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
-        <button class="btn place">Place Both (Rows 3 & 4)</button>
+        <button id="place12" class="btn place">Place Both (Rows 1 & 2)</button>
+      </div>
+      <div class="order-row" data-row="3">
+        <select class="seg"><option>NSE</option><option>BSE</option></select>
+        <input class="sym" placeholder="Symbol" />
+        <input class="exp" type="date" />
+        <input class="qty" type="number" min="1" placeholder="Lot Size" />
+        <select class="otype"><option>CE</option><option>PE</option></select>
+        <input class="strike" placeholder="Strike" />
+        <input class="sl" type="number" placeholder="Stoploss" />
+        <input class="tp" type="number" placeholder="Target" />
+        <select class="calc" title="Calculation Type"><option>POINTS</option><option>PERCENTAGE</option><option>INR</option></select>
+        <select class="exptype" title="Expiry Type"><option>MONTHLY</option><option>WEEKLY</option></select>
+        <button class="btn buy">Buy</button>
+        <button class="btn sell">Sell</button>
+      </div>
+      <div class="order-row" data-row="4">
+        <select class="seg"><option>NSE</option><option>BSE</option></select>
+        <input class="sym" placeholder="Symbol" />
+        <input class="exp" type="date" />
+        <input class="qty" type="number" min="1" placeholder="Lot Size" />
+        <select class="otype"><option>CE</option><option>PE</option></select>
+        <input class="strike" placeholder="Strike" />
+        <input class="sl" type="number" placeholder="Stoploss" />
+        <input class="tp" type="number" placeholder="Target" />
+        <select class="calc" title="Calculation Type"><option>POINTS</option><option>PERCENTAGE</option><option>INR</option></select>
+        <select class="exptype" title="Expiry Type"><option>MONTHLY</option><option>WEEKLY</option></select>
+        <button class="btn buy">Buy</button>
+        <button class="btn sell">Sell</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+        <button id="place34" class="btn place">Place Both (Rows 3 & 4)</button>
       </div>
       <div><button id="start" class="btn primary">Start Scanner</button></div>
     </section>
 
+    
+
+    <!-- Zone Dashboards -->
     <section class="card">
-      <h2>Live Feed (last 10)</h2>
-      <ul id="feed"></ul>
+      <h2>Zone 1</h2>
+      <div class="feed-header">
+        <span class="sym">Symbol</span><span>LTP</span><span class="qty">Last Traded Qty</span><span class="ts">Timestamp</span>
+      </div>
+      <ul id="zone1"></ul>
+    </section>
+    <section class="card">
+      <h2>Zone 2</h2>
+      <div class="feed-header">
+        <span class="sym">Symbol</span><span>LTP</span><span class="qty">Last Traded Qty</span><span class="ts">Timestamp</span>
+      </div>
+      <ul id="zone2"></ul>
+    </section>
+    <section class="card">
+      <h2>Zone 3</h2>
+      <div class="feed-header">
+        <span class="sym">Symbol</span><span>LTP</span><span class="qty">Last Traded Qty</span><span class="ts">Timestamp</span>
+      </div>
+      <ul id="zone3"></ul>
+    </section>
+    <section class="card">
+      <h2>Zone 4</h2>
+      <div class="feed-header">
+        <span class="sym">Symbol</span><span>LTP</span><span class="qty">Last Traded Qty</span><span class="ts">Timestamp</span>
+      </div>
+      <ul id="zone4"></ul>
+    </section>
+    <section class="card">
+      <h2>Zone 5</h2>
+      <div class="feed-header">
+        <span class="sym">Symbol</span><span>LTP</span><span class="qty">Last Traded Qty</span><span class="ts">Timestamp</span>
+      </div>
+      <ul id="zone5"></ul>
     </section>
   </main>
 
@@ -129,26 +198,528 @@
     const symbolEl = document.getElementById('symbol');
     const startBtn = document.getElementById('start');
 
-    function render(items){
-      feed.innerHTML = '';
-      for(const row of items){
-        const li = document.createElement('li');
-        li.innerHTML = `<span class="sym">${row.symbol}</span><span>${row.ltp ?? ''}</span><span class="ts">${row.ts ?? ''}</span>`;
-        feed.appendChild(li);
+    // main feed removed
+    function render(items){}
+
+    // Zone buffers (10 items each)
+    const zb = { z1: [], z2: [], z3: [], z4: [], z5: [] };
+    const lastZoneUpdate = { z1: 0, z2: 0, z3: 0, z4: 0, z5: 0 }; // Track last update time for each zone
+    
+    function pushZone(z, row){
+      const a = zb[z];
+      a.unshift(row);
+      if(a.length > 10) a.pop();
+      
+      // Play sound for new zone entry (only if it's a new entry, not a refresh)
+      const now = Date.now();
+      if (now - lastZoneUpdate[z] > 1000) { // Prevent multiple sounds within 1 second
+        playZoneSound(z);
+        lastZoneUpdate[z] = now;
       }
+    }
+    
+    function playZoneSound(zone) {
+      try {
+        // Play different tones for different zones
+        const frequencies = {
+          'z1': [800, 1000], // Zone 1: Higher pitch
+          'z2': [600, 800],  // Zone 2: Medium-high pitch
+          'z3': [400, 600],  // Zone 3: Medium pitch
+          'z4': [300, 500],  // Zone 4: Lower pitch
+          'z5': [200, 400]   // Zone 5: Lowest pitch
+        };
+        
+        const freq = frequencies[zone] || [500, 700];
+        playToneSequence(freq[0], freq[1]);
+      } catch (error) {
+        console.log('Zone sound failed:', error);
+      }
+    }
+    
+    function playToneSequence(freq1, freq2) {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // First tone
+        const oscillator1 = audioContext.createOscillator();
+        const gain1 = audioContext.createGain();
+        oscillator1.connect(gain1);
+        gain1.connect(audioContext.destination);
+        
+        oscillator1.frequency.setValueAtTime(freq1, audioContext.currentTime);
+        gain1.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gain1.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+        
+        oscillator1.start(audioContext.currentTime);
+        oscillator1.stop(audioContext.currentTime + 0.1);
+        
+        // Second tone (after short pause)
+        setTimeout(() => {
+          const oscillator2 = audioContext.createOscillator();
+          const gain2 = audioContext.createGain();
+          oscillator2.connect(gain2);
+          gain2.connect(audioContext.destination);
+          
+          oscillator2.frequency.setValueAtTime(freq2, audioContext.currentTime);
+          gain2.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+          
+          oscillator2.start(audioContext.currentTime);
+          oscillator2.stop(audioContext.currentTime + 0.1);
+        }, 50);
+      } catch (error) {
+        console.log('Audio context error:', error);
+      }
+    }
+    function renderZone(listId, arr){
+      const el = document.getElementById(listId);
+      if(!el) return;
+      el.innerHTML = '';
+      arr.forEach((row, index)=>{
+        const li = document.createElement('li');
+        // Highlight the newest entry (index 0) with a subtle animation
+        if(index === 0) {
+          li.style.background = '#1a2332';
+          li.style.border = '2px solid #2fb1ff';
+          li.style.animation = 'pulse 0.5s ease-in-out';
+        }
+        li.innerHTML = `<span class="sym">${row.symbol}</span><span>${row.ltp ?? ''}</span><span class="qty">${row.last_traded_qty ?? ''}</span><span class="ts">${row.ts ?? ''}</span>`;
+        el.appendChild(li);
+      });
+    }
+
+    function classifyIntoZones(items){
+      // Read live thresholds from inputs
+      const getNumFrom = (inputEl)=>{
+        if(!inputEl) return undefined;
+        const v = (inputEl.value ?? '').trim();
+        if(v === '') return undefined;
+        const n = Number(v);
+        return isFinite(n) ? n : undefined;
+      };
+      const zr = Array.from(document.querySelectorAll('section.card .zone-row'));
+      // zone settings are the first 5 .zone-row under the first card (Zone Settings)
+      const z1L = getNumFrom(zr[0]?.querySelector('input:nth-of-type(1)'));
+      const z1H = getNumFrom(zr[0]?.querySelector('input:nth-of-type(2)'));
+      const z2L = getNumFrom(zr[1]?.querySelector('input:nth-of-type(1)'));
+      const z2H = getNumFrom(zr[1]?.querySelector('input:nth-of-type(2)'));
+      const z3L = getNumFrom(zr[2]?.querySelector('input:nth-of-type(1)'));
+      const z3H = getNumFrom(zr[2]?.querySelector('input:nth-of-type(2)'));
+      const z4L = getNumFrom(zr[3]?.querySelector('input:nth-of-type(1)'));
+      const z4H = getNumFrom(zr[3]?.querySelector('input:nth-of-type(2)'));
+      const z5L = getNumFrom(zr[4]?.querySelector('input:nth-of-type(1)'));
+
+      // If any of the first four zones lack a bound, we skip routing for that zone
+      const z1ok = (z1L !== undefined) && (z1H !== undefined);
+      const z2ok = (z2L !== undefined) && (z2H !== undefined);
+      const z3ok = (z3L !== undefined) && (z3H !== undefined);
+      const z4ok = (z4L !== undefined) && (z4H !== undefined);
+      const z5ok = (z5L !== undefined);
+
+      // Reset zone buffers each refresh to avoid stale/misclassified entries
+      // Clear last update times to allow sounds for new entries after refresh
+      Object.keys(lastZoneUpdate).forEach(key => lastZoneUpdate[key] = 0);
+      zb.z1.length = 0; zb.z2.length = 0; zb.z3.length = 0; zb.z4.length = 0; zb.z5.length = 0;
+      items.forEach(row=>{
+        const ltq = Number(row.last_traded_qty);
+        if(!isFinite(ltq)) return;
+        // Zone 1: z1L <= ltq < z1H
+        if(z1ok && ltq >= z1L && ltq < z1H){ pushZone('z1', row); return; }
+        // Zone 2: z2L <= ltq < z2H (upper exclusive per rule)
+        if(z2ok && ltq >= z2L && ltq < z2H){ pushZone('z2', row); return; }
+        // Zone 3: z3L <= ltq < z3H
+        if(z3ok && ltq >= z3L && ltq < z3H){ pushZone('z3', row); return; }
+        // Zone 4: z4L <= ltq < z4H
+        if(z4ok && ltq >= z4L && ltq < z4H){ pushZone('z4', row); return; }
+        // Zone 5: ltq >= z5L
+        if(z5ok && ltq >= z5L){ pushZone('z5', row); return; }
+        // otherwise ignore
+      });
+
+      renderZone('zone1', zb.z1);
+      renderZone('zone2', zb.z2);
+      renderZone('zone3', zb.z3);
+      renderZone('zone4', zb.z4);
+      renderZone('zone5', zb.z5);
     }
 
     async function refresh(){
       const res = await fetch(`/ticks?symbol=${encodeURIComponent(symbolEl.value)}`);
       const data = await res.json();
-      render(data);
+      // main feed removed
+      classifyIntoZones(data);
     }
 
     setInterval(refresh, 1000);
+
+    function collectRowData(rowEl){
+      return {
+        segment: rowEl.querySelector('.seg')?.value || 'NSE',
+        symbol: rowEl.querySelector('.sym')?.value?.trim().toUpperCase() || '',
+        expiry: rowEl.querySelector('.exp')?.value || '',
+        option_type: rowEl.querySelector('.otype')?.value || 'CE',
+        strike: rowEl.querySelector('.strike')?.value || '',
+        stoploss_val: rowEl.querySelector('.sl')?.value || '',
+        target_val: rowEl.querySelector('.tp')?.value || '',
+        calc_type: rowEl.querySelector('.calc')?.value || 'POINTS',
+        expiry_type: rowEl.querySelector('.exptype')?.value || 'MONTHLY',
+        lot_size: rowEl.querySelector('.qty')?.value || '1',
+      };
+    }
+
+    function hookRowButtons(){
+      document.querySelectorAll('.order-row').forEach(row=>{
+        const buyBtn = row.querySelector('.buy');
+        const sellBtn = row.querySelector('.sell');
+        if(buyBtn && !buyBtn._hooked){
+          buyBtn._hooked = true;
+          buyBtn.addEventListener('click', async ()=>{
+            const body = new URLSearchParams({...collectRowData(row), side: 'BUY'});
+            const res = await fetch('/order', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+            const msg = await res.text();
+            console.log(msg);
+            if(res.ok){ await resumeAudio(); playBuySound(); toast('Buy order placed'); }
+          });
+        }
+        if(sellBtn && !sellBtn._hooked){
+          sellBtn._hooked = true;
+          sellBtn.addEventListener('click', async ()=>{
+            const body = new URLSearchParams({...collectRowData(row), side: 'SELL'});
+            const res = await fetch('/order', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+            const msg = await res.text();
+            console.log(msg);
+            if(res.ok){ await resumeAudio(); playSellSound(); toast('Sell order placed'); }
+          });
+        }
+      });
+    }
+
+    hookRowButtons();
+
+    // Simple alerts poller
+    const toast = (msg)=>{
+      const div = document.createElement('div');
+      div.textContent = msg;
+      div.style.position='fixed';
+      div.style.right='16px';
+      div.style.bottom='16px';
+      div.style.background='#1a2332';
+      div.style.border='1px solid #233049';
+      div.style.padding='10px 12px';
+      div.style.borderRadius='8px';
+      div.style.zIndex='9999';
+      document.body.appendChild(div);
+      setTimeout(()=>div.remove(), 4000);
+    };
+
+    setInterval(async ()=>{
+      try{
+        const res = await fetch('/alerts');
+        const arr = await res.json();
+        if(Array.isArray(arr)){
+          arr.forEach(m=> toast(m));
+        }
+      }catch(e){/* ignore */}
+    }, 1000);
+
+    // Sound alerts
+    let audioCtx;
+    function ensureAudio(){
+      if(!audioCtx){
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(AC){ audioCtx = new AC(); }
+      }
+      return audioCtx;
+    }
+    async function resumeAudio(){
+      const ctx = ensureAudio();
+      if(ctx && ctx.state === 'suspended'){
+        try { await ctx.resume(); } catch(e) { console.warn('Audio resume failed', e); }
+      }
+    }
+    function beep(freq=440, duration=200, type='sine'){
+      const ctx = ensureAudio();
+      if(!ctx) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      o.connect(g);
+      g.connect(ctx.destination);
+      const now = ctx.currentTime;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.3, now + 0.02);
+      g.gain.linearRampToValueAtTime(0.0001, now + duration/1000);
+      o.start(now);
+      o.stop(now + duration/1000);
+    }
+    function playBuySound(){
+      beep(880, 180, 'triangle');
+      setTimeout(()=>beep(1175, 150, 'triangle'), 200);
+    }
+    function playSellSound(){
+      beep(330, 180, 'square');
+      setTimeout(()=>beep(247, 150, 'square'), 200);
+    }
+
+    // Place Both logic
+    async function placeBoth(rowTop, rowBottom){
+      const top = collectRowData(rowTop);
+      const bottom = collectRowData(rowBottom);
+      try{
+        // Top row BUY
+        const res1 = await fetch('/order', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams({...top, side: 'BUY'})});
+        if(res1.ok){ await resumeAudio(); playBuySound(); toast('Row BUY placed'); }
+        // Bottom row SELL
+        const res2 = await fetch('/order', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams({...bottom, side: 'SELL'})});
+        if(res2.ok){ await resumeAudio(); playSellSound(); toast('Row SELL placed'); }
+      }catch(e){ console.error('PlaceBoth error', e); }
+    }
+
+    document.getElementById('place12')?.addEventListener('click', ()=>{
+      const rows = document.querySelectorAll('.order-row');
+      if(rows.length >= 2){ placeBoth(rows[0], rows[1]); }
+    });
+    document.getElementById('place34')?.addEventListener('click', ()=>{
+      const rows = document.querySelectorAll('.order-row');
+      if(rows.length >= 4){ placeBoth(rows[2], rows[3]); }
+    });
     startBtn.addEventListener('click', async ()=>{
       await fetch('/start_scanner', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`symbol=${encodeURIComponent(symbolEl.value)}`});
       feed.innerHTML = '';
     });
+  </script>
+  </div> <!-- End Execution Tab -->
+
+  <!-- Net Position Tab -->
+  <div id="positions-tab" class="tab-content">
+    <section class="card">
+      <h2>Net Positions</h2>
+      <div id="positions-summary" style="background:#1a2332; border:2px solid #2fb1ff; padding:8px 10px; border-radius:8px; margin-bottom:8px; font-weight:bold; display:none;">
+        <span style="color:#2fb1ff;">TOTAL (0 Positions)</span>
+        <span style="color:#2fb1ff;">-</span>
+        <span style="color:#2fb1ff;">-</span>
+        <span style="color:#2fb1ff;">-</span>
+        <span style="color:#2fb1ff;">-</span>
+        <span>
+          <button class="btn" onclick="squareUpAll()" 
+                  style="background:#ff4757; padding:6px 12px; font-size:12px; font-weight:bold;">
+            Square Up All
+          </button>
+        </span>
+        <span class="ts">-</span>
+      </div>
+      <div class="position-header">
+        <span>Symbol</span>
+        <span>Net Qty</span>
+        <span>Avg Price</span>
+        <span>LTP</span>
+        <span>Unrealized P&L</span>
+        <span>Action</span>
+        <span>Last Updated</span>
+      </div>
+      <div id="positions-list">
+        <div style="text-align:center; color:#9bb0c8; padding:20px;">Loading positions...</div>
+      </div>
+    </section>
+  </div> <!-- End Positions Tab -->
+  </main>
+
+  <script>
+    // Tab switching functionality
+    function switchTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      // Show selected tab
+      document.getElementById(tabName + '-tab').classList.add('active');
+      document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+      
+      // Start position polling if switching to positions tab
+      if (tabName === 'positions') {
+        startPositionPolling();
+      } else {
+        stopPositionPolling();
+      }
+    }
+
+    // Position polling
+    let positionInterval = null;
+    
+    function startPositionPolling() {
+      if (positionInterval) return; // Already running
+      
+      positionInterval = setInterval(async () => {
+        try {
+          const response = await fetch('/positions');
+          const data = await response.json();
+          
+          console.log('='.repeat(50));
+          console.log('POSITIONS DATA RECEIVED:');
+          console.log('Response Status:', response.status);
+          console.log('Data Type:', typeof data);
+          console.log('Data Content:', data);
+          console.log('='.repeat(50));
+          
+          if (data.success) {
+            updatePositionsDisplay(data.positions);
+          } else {
+            document.getElementById('positions-list').innerHTML = 
+              `<div style="text-align:center; color:#ff4d4f; padding:20px;">Error: ${data.error}</div>`;
+          }
+        } catch (error) {
+          console.error('Position fetch error:', error);
+          document.getElementById('positions-list').innerHTML = 
+            `<div style="text-align:center; color:#ff4d4f; padding:20px;">Connection error</div>`;
+        }
+      }, 1000); // Poll every second
+    }
+    
+    function stopPositionPolling() {
+      if (positionInterval) {
+        clearInterval(positionInterval);
+        positionInterval = null;
+      }
+    }
+    
+    function updatePositionsDisplay(positions) {
+      const container = document.getElementById('positions-list');
+      const summaryContainer = document.getElementById('positions-summary');
+      
+      // Handle the actual Fyers response structure
+      if (!positions || !positions.netPositions || positions.netPositions.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:#9bb0c8; padding:20px;">No positions found</div>';
+        summaryContainer.style.display = 'none';
+        return;
+      }
+      
+      // Show summary at top
+      if (positions.overall) {
+        const overallPnl = parseFloat(positions.overall.pl_total || 0);
+        const overallPnlClass = overallPnl >= 0 ? 'positive' : 'negative';
+        const totalPositions = positions.overall.count_open || 0;
+        
+        summaryContainer.innerHTML = `
+          <span style="color:#2fb1ff;">TOTAL (${totalPositions} Positions)</span>
+          <span style="color:#2fb1ff;">-</span>
+          <span style="color:#2fb1ff;">-</span>
+          <span style="color:#2fb1ff;">-</span>
+          <span class="position-pnl ${overallPnlClass}" style="font-size:16px;">${overallPnl.toFixed(2)}</span>
+          <span>
+            <button class="btn" onclick="squareUpAll()" 
+                    style="background:#ff4757; padding:6px 12px; font-size:12px; font-weight:bold;">
+              Square Up All
+            </button>
+          </span>
+          <span class="ts">${new Date().toLocaleTimeString()}</span>
+        `;
+        summaryContainer.style.display = 'flex';
+      } else {
+        summaryContainer.style.display = 'none';
+      }
+      
+      // Display individual positions
+      let html = '';
+      positions.netPositions.forEach((pos, index) => {
+        const unrealizedPnl = parseFloat(pos.unrealized_profit || 0);
+        const pnlClass = unrealizedPnl >= 0 ? 'positive' : 'negative';
+        const sideText = pos.side === 1 ? 'BUY' : 'SELL';
+        const exitSide = pos.side === 1 ? 'SELL' : 'BUY';
+        
+        html += `
+          <div class="position-row">
+            <span class="position-symbol">${pos.symbol || 'N/A'}</span>
+            <span class="position-qty">${pos.netQty || 0} (${sideText})</span>
+            <span>${pos.netAvg || 'N/A'}</span>
+            <span>${pos.ltp || 'N/A'}</span>
+            <span class="position-pnl ${pnlClass}">${unrealizedPnl.toFixed(2)}</span>
+            <span>
+              <button class="btn exit-btn" onclick="exitPosition('${pos.symbol}', ${pos.netQty}, '${exitSide}')" 
+                      style="background:#ff6b6b; padding:4px 8px; font-size:11px;">
+                Exit ${exitSide}
+              </button>
+            </span>
+            <span class="ts">${new Date().toLocaleTimeString()}</span>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+
+    // Exit individual position
+    async function exitPosition(symbol, quantity, exitSide) {
+      try {
+        console.log(`Exiting position: ${symbol}, Qty: ${quantity}, Side: ${exitSide}`);
+        
+        const response = await fetch('/exit_position', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+          body: new URLSearchParams({
+            symbol: symbol,
+            quantity: quantity,
+            side: exitSide
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          toast(`Position closed: ${symbol} ${exitSide} ${quantity}`);
+          // Refresh positions after a short delay
+          setTimeout(() => {
+            if (positionInterval) {
+              // Trigger immediate refresh
+              clearInterval(positionInterval);
+              startPositionPolling();
+            }
+          }, 1000);
+        } else {
+          toast(`Exit failed: ${result.error}`, 'error');
+        }
+      } catch (error) {
+        console.error('Exit position error:', error);
+        toast('Exit failed: Connection error', 'error');
+      }
+    }
+    
+    // Square up all positions
+    async function squareUpAll() {
+      try {
+        console.log('Squaring up all positions...');
+        
+        const response = await fetch('/square_up_all', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          toast(`Squared up ${result.closed_count} positions`);
+          // Refresh positions after a short delay
+          setTimeout(() => {
+            if (positionInterval) {
+              clearInterval(positionInterval);
+              startPositionPolling();
+            }
+          }, 1000);
+        } else {
+          toast(`Square up failed: ${result.error}`, 'error');
+        }
+      } catch (error) {
+        console.error('Square up error:', error);
+        toast('Square up failed: Connection error', 'error');
+      }
+    }
+
+    // Start position polling when page loads (after login)
+    setTimeout(() => {
+      if (document.getElementById('positions-tab').classList.contains('active')) {
+        startPositionPolling();
+      }
+    }, 2000); // Wait 2 seconds for login to complete
   </script>
 </body>
 </html>
