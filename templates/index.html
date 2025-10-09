@@ -560,6 +560,7 @@
     let currentPositions = [];
     let sortColumn = null;
     let sortDirection = 'asc';
+    let stablePositionOrder = []; // persist symbol order across refreshes
     
     function sortPositions(column) {
       if (!currentPositions || currentPositions.length === 0) return;
@@ -610,6 +611,9 @@
       
       // Re-render the positions
       renderPositions();
+
+      // Lock current visual order as the stable order
+      stablePositionOrder = currentPositions.map(p => p.symbol);
     }
     
     function renderPositions() {
@@ -700,8 +704,63 @@
         return;
       }
       
-      // Store positions for sorting
-      currentPositions = positions.netPositions;
+      // Start from incoming positions
+      let incoming = positions.netPositions.slice();
+
+      // Apply active sort (if any) to the incoming data first
+      if (sortColumn) {
+        incoming.sort((a, b) => {
+          let aVal, bVal;
+          switch(sortColumn) {
+            case 'symbol':
+              aVal = (a.symbol || '').toLowerCase();
+              bVal = (b.symbol || '').toLowerCase();
+              break;
+            case 'netQty':
+              aVal = parseFloat(a.netQty || 0);
+              bVal = parseFloat(b.netQty || 0);
+              break;
+            case 'unrealized_profit':
+              aVal = parseFloat(a.unrealized_profit || 0);
+              bVal = parseFloat(b.unrealized_profit || 0);
+              break;
+            default:
+              aVal = 0; bVal = 0;
+          }
+          if (aVal < bVal) return sortDirection === 'asc' ? -1 : 1;
+          if (aVal > bVal) return sortDirection === 'asc' ? 1 : -1;
+          return 0;
+        });
+      }
+
+      // Initialize stable order if not set yet
+      if (stablePositionOrder.length === 0) {
+        stablePositionOrder = incoming.map(p => p.symbol);
+      }
+
+      // Reassemble positions according to stable order
+      const bySymbol = Object.create(null);
+      incoming.forEach(p => { if (p && p.symbol) bySymbol[p.symbol] = p; });
+
+      const ordered = [];
+      const seen = new Set();
+      stablePositionOrder.forEach(sym => {
+        const p = bySymbol[sym];
+        if (p) { ordered.push(p); seen.add(sym); }
+      });
+      // Append any new symbols not seen before, preserving their relative order
+      incoming.forEach(p => {
+        if (p && p.symbol && !seen.has(p.symbol)) {
+          ordered.push(p);
+          stablePositionOrder.push(p.symbol);
+          seen.add(p.symbol);
+        }
+      });
+
+      // Remove symbols no longer present from the stable order
+      stablePositionOrder = stablePositionOrder.filter(sym => !!bySymbol[sym]);
+
+      currentPositions = ordered;
       
       // Show summary at top
       if (positions.overall) {

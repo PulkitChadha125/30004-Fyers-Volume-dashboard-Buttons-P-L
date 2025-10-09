@@ -163,6 +163,7 @@ def get_position():
     global fyers
     ## This will provide all the trade related information
     res=fyers.positions()
+    print("res: ",res)
     return res
 
 def get_orderbook():
