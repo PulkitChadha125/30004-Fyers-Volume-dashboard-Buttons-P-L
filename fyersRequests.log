@@ -8972,3 +8972,4 @@
 {"level":"DEBUG","location":"[get_call:140] fyersModel","message":{"Status Code":200,"API":"/positions"},"timestamp":"2025-10-09 14:09:32,076+0530","service":"FyersAPIRequest"}
 {"level":"DEBUG","location":"[get_call:140] fyersModel","message":{"Status Code":200,"API":"/positions"},"timestamp":"2025-10-09 14:09:33,050+0530","service":"FyersAPIRequest"}
 {"level":"DEBUG","location":"[get_call:140] fyersModel","message":{"Status Code":200,"API":"/positions"},"timestamp":"2025-10-09 14:09:34,062+0530","service":"FyersAPIRequest"}
+{"level":"DEBUG","location":"[get_call:140] fyersModel","message":{"Status Code":200,"API":"/profile"},"timestamp":"2025-10-09 15:00:10,735+0530","service":"FyersAPIRequest"}
