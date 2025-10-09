@@ -198,7 +198,13 @@ def start_fyers_ws() -> None:
 
 def write_order_log(text: str) -> None:
     try:
-        path = os.path.join(PROJECT_ROOT, 'OrderLog.txt')
+        # When frozen by PyInstaller, write logs next to the executable
+        if getattr(sys, 'frozen', False):
+            base_dir = os.path.dirname(sys.executable)
+        else:
+            base_dir = PROJECT_ROOT
+
+        path = os.path.join(base_dir, 'OrderLog.txt')
         with open(path, 'a', encoding='utf-8') as f:
             f.write(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | {text}\n")
     except Exception as e:
@@ -512,7 +518,7 @@ def get_positions():
         # print("=" * 50)
         # # print("POSITIONS RESPONSE:")
         # # print(f"Type: {type(positions_response)}")
-        # # print(f"Content: {positions_response}")
+        print(f"Content: {positions_response}")
         # print("=" * 50)
         
         return jsonify({
