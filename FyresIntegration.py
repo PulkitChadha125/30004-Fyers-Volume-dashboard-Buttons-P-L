@@ -12,6 +12,8 @@ import pytz
 from urllib.parse import parse_qs, urlparse
 import warnings
 import pandas as pd
+from typing import Dict, Optional
+import sys
 access_token=None
 fyers=None
 shared_data = {}
@@ -120,6 +122,69 @@ def automated_login(client_id,secret_key,FY_ID,TOTP_KEY,PIN,redirect_uri):
     print("access_token: ",access_token)
     fyers = fyersModel.FyersModel(client_id=client_id, is_async=False, token=access_token, log_path=os.getcwd())
     print(fyers.get_profile())
+
+def _default_credentials_path() -> str:
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_dir, 'FyersCredentials.csv')
+
+def read_credentials(csv_path: Optional[str] = None) -> Dict[str, str]:
+    """
+    Read Fyers credentials from a two-column CSV with headers: Title,Value
+    Resolution order:
+      1) Explicit csv_path if provided
+      2) Next to the executable (when frozen)
+      3) Current working directory
+      4) Next to this source file
+      5) Bundled resource inside PyInstaller (sys._MEIPASS)
+    """
+    candidate_paths = []
+
+    # 1) Explicit path
+    if csv_path:
+        candidate_paths.append(csv_path)
+
+    # 2) Next to the executable if frozen
+    if getattr(sys, 'frozen', False):
+        exe_dir = os.path.dirname(sys.executable)
+        candidate_paths.append(os.path.join(exe_dir, 'FyersCredentials.csv'))
+
+    # 3) Current working directory
+    candidate_paths.append(os.path.join(os.getcwd(), 'FyersCredentials.csv'))
+
+    # 4) Next to this file (source)
+    candidate_paths.append(_default_credentials_path())
+
+    # 5) Bundled resource directory (PyInstaller)
+    if hasattr(sys, '_MEIPASS'):
+        candidate_paths.append(os.path.join(sys._MEIPASS, 'FyersCredentials.csv'))
+
+    path = None
+    for p in candidate_paths:
+        if p and os.path.exists(p):
+            path = p
+            break
+    if not path:
+        raise FileNotFoundError("FyersCredentials.csv not found in any known location.")
+
+    df = pd.read_csv(path)
+    if 'Title' not in df.columns or 'Value' not in df.columns:
+        raise ValueError('FyersCredentials.csv must have columns: Title,Value')
+    cred_map = {str(row['Title']).strip(): str(row['Value']).strip() for _, row in df.iterrows()}
+    return cred_map
+
+def login_with_csv(csv_path: Optional[str] = None):
+    """
+    Convenience method: reads credentials from CSV and performs automated login.
+    """
+    creds = read_credentials(csv_path)
+    return automated_login(
+        client_id=creds.get('client_id'),
+        secret_key=creds.get('secret_key'),
+        FY_ID=creds.get('FY_ID'),
+        TOTP_KEY=creds.get('totpkey'),
+        PIN=creds.get('PIN'),
+        redirect_uri=creds.get('redirect_uri')
+    )
 
 def get_ltp(SYMBOL):
     global fyers
