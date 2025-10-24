@@ -1,19 +1,17 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_all
+from PyInstaller.utils.hooks import collect_data_files
 
-datas = [('templates', 'templates'), ('FyersCredentials.csv', '.'), ('TradeSettings.csv', '.'), ('requirements.txt', '.')]
-binaries = []
-hiddenimports = ['fyers_apiv3', 'requests', 'websocket', 'websocket._abnf', 'websocket._app', 'websocket._core', 'websocket._exceptions']
-tmp_ret = collect_all('fyers_apiv3')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+datas = [('templates', 'templates'), ('FyersCredentials.csv', '.'), ('TradeSettings.csv', '.')]
+datas += collect_data_files('fyers_apiv3')
+datas += collect_data_files('fyers_apiv3.FyersWebsocket')
 
 
 a = Analysis(
     ['server.py'],
     pathex=[],
-    binaries=binaries,
+    binaries=[],
     datas=datas,
-    hiddenimports=hiddenimports,
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

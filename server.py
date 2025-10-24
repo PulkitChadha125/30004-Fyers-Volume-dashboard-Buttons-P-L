@@ -15,6 +15,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from FyresIntegration import automated_login, place_order, get_position  # noqa: E402
+from FyresIntegration import read_credentials as _fy_read_credentials  # noqa: E402
 from FyresIntegration import get_ltp as fy_get_ltp  # noqa: E402
 from fyers_apiv3.FyersWebsocket import data_ws  # noqa: E402
 
@@ -55,12 +56,15 @@ alerts: Deque[str] = deque(maxlen=100)
 
 
 def read_credentials() -> dict:
-    creds = {}
-    path = os.path.join(PROJECT_ROOT, 'FyersCredentials.csv')
-    with open(path, newline='') as f:
-        for row in csv.DictReader(f):
-            creds[row['Title']] = row['Value']
-    return creds
+    """
+    Delegate to FyresIntegration.read_credentials which resolves in this order:
+      1) Provided path
+      2) Next to EXE (when frozen)
+      3) Current working directory
+      4) Next to this source file
+      5) Bundled (sys._MEIPASS)
+    """
+    return _fy_read_credentials(None)
 
 
 def build_symbols_from_trade_settings() -> List[str]:
@@ -116,7 +120,7 @@ def start_fyers_ws() -> None:
         def on_message(message: dict):
             try:
                 # Print full raw message for debugging as requested
-                # print("WS RAW:", message)
+                print("WS RAW:", message)
                 sym = message.get('symbol')
                 if not sym:
                     return

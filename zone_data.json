@@ -1,0 +1,155 @@
+{
+  "zone1": [
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25795.0,
+      "last_traded_qty": 75,
+      "ts": "2025-10-24 13:38:57"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25795.0,
+      "last_traded_qty": 75,
+      "ts": "2025-10-24 13:38:54"
+    }
+  ],
+  "zone2": [
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25790.0,
+      "last_traded_qty": 225,
+      "ts": "2025-10-24 13:39:11"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25794.9,
+      "last_traded_qty": 225,
+      "ts": "2025-10-24 13:38:56"
+    }
+  ],
+  "zone3": [],
+  "zone4": [
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25771.6,
+      "last_traded_qty": 675,
+      "ts": "2025-10-24 13:39:31"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25783.4,
+      "last_traded_qty": 525,
+      "ts": "2025-10-24 13:39:16"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25791.8,
+      "last_traded_qty": 675,
+      "ts": "2025-10-24 13:39:12"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25790.0,
+      "last_traded_qty": 525,
+      "ts": "2025-10-24 13:39:07"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25792.5,
+      "last_traded_qty": 525,
+      "ts": "2025-10-24 13:39:04"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25793.5,
+      "last_traded_qty": 600,
+      "ts": "2025-10-24 13:39:02"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25795.0,
+      "last_traded_qty": 675,
+      "ts": "2025-10-24 13:38:52"
+    }
+  ],
+  "zone5": [
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25769.4,
+      "last_traded_qty": 4425,
+      "ts": "2025-10-24 13:39:32"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25767.1,
+      "last_traded_qty": 3225,
+      "ts": "2025-10-24 13:39:29"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25771.9,
+      "last_traded_qty": 2550,
+      "ts": "2025-10-24 13:39:27"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25768.0,
+      "last_traded_qty": 1350,
+      "ts": "2025-10-24 13:39:26"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25771.7,
+      "last_traded_qty": 3750,
+      "ts": "2025-10-24 13:39:24"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25772.0,
+      "last_traded_qty": 750,
+      "ts": "2025-10-24 13:39:22"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25773.6,
+      "last_traded_qty": 4875,
+      "ts": "2025-10-24 13:39:21"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25772.7,
+      "last_traded_qty": 27975,
+      "ts": "2025-10-24 13:39:19"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25781.3,
+      "last_traded_qty": 5175,
+      "ts": "2025-10-24 13:39:17"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25785.0,
+      "last_traded_qty": 8625,
+      "ts": "2025-10-24 13:39:14"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25790.0,
+      "last_traded_qty": 1125,
+      "ts": "2025-10-24 13:39:09"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25789.8,
+      "last_traded_qty": 1125,
+      "ts": "2025-10-24 13:39:06"
+    },
+    {
+      "symbol": "NIFTY-I",
+      "ltp": 25793.6,
+      "last_traded_qty": 975,
+      "ts": "2025-10-24 13:39:01"
+    }
+  ]
+}
